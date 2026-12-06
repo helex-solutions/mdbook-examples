@@ -19,3 +19,7 @@ npx github:helex-solutions/mdbook dev --project 01-one-page
 ```
 
 Example 5 uses `links:` and `bibliography:`, which are not in a released version yet.
+
+## License
+
+MIT — copy any example as the start of your own site.
