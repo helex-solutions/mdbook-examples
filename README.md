@@ -40,7 +40,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer, example 6 needs v1.12.0, example 8 needs the release after v1.13.0.
+script builds it. Examples 5 and 7 need v1.11.0 or newer, example 6 needs v1.12.0, example 8 needs v1.14.0.
 
 ## License
 
