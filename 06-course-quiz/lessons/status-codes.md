@@ -1,3 +1,7 @@
+---
+prerequisites: [Methods]
+---
+
 # Status codes
 
 The first digit of the status tells who has to act next.

@@ -1,0 +1,8 @@
+# How each score is read. `total` has no fixed range; `enough` is 0 or 1.
+scores:
+  enough:
+    min: 0
+    max: 1
+    bands:
+      - { low: 0, high: 0, code: not yet, interpretation: "Give it a few more hours a week, or start earlier." }
+      - { low: 1, high: 1, code: "yes", interpretation: "That is enough for the three lessons and their checks." }

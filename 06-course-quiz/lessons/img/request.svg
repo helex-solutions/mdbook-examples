@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" font-family="sans-serif" font-size="14">
+  <rect x="10" y="30" width="110" height="60" rx="8" fill="#e8f3ee" stroke="#2f7d5b"/>
+  <text x="65" y="65" text-anchor="middle">client</text>
+  <rect x="300" y="30" width="110" height="60" rx="8" fill="#e8f3ee" stroke="#2f7d5b"/>
+  <text x="355" y="65" text-anchor="middle">server</text>
+  <path d="M120 50 H296" stroke="#2f7d5b" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M300 75 H124" stroke="#999" stroke-width="2" marker-end="url(#a)"/>
+  <text x="210" y="44" text-anchor="middle">GET /patients/7</text>
+  <text x="210" y="98" text-anchor="middle" fill="#666">200 OK</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#2f7d5b"/></marker></defs>
+</svg>
