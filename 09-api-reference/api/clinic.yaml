@@ -1,0 +1,151 @@
+openapi: 3.1.0
+info:
+  title: Clinic API
+  version: 1.0.0
+  description: A small appointment-booking API, written for this example.
+servers:
+  # An echo service: every request comes back as JSON, so the console has
+  # something to call. A real document names its own server here.
+  - url: https://httpbin.org/anything
+tags:
+  - name: Patients
+    description: People who book appointments.
+  - name: Appointments
+    description: Booked times.
+paths:
+  /patients:
+    get:
+      tags: [Patients]
+      operationId: listPatients
+      summary: List patients
+      parameters:
+        - name: name
+          in: query
+          description: Part of the patient's name.
+          schema: { type: string }
+      responses:
+        '200':
+          description: The patients found.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Patient' }
+    post:
+      tags: [Patients]
+      operationId: createPatient
+      summary: Register a patient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Patient' }
+      responses:
+        '201':
+          description: Registered.
+  /patients/{id}:
+    get:
+      tags: [Patients]
+      operationId: readPatient
+      summary: Read one patient
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The patient.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Patient' }
+        '404':
+          description: No such patient.
+    patch:
+      tags: [Patients]
+      operationId: updatePatient
+      summary: Change a patient's details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Patient' }
+      responses:
+        '200':
+          description: Changed.
+  /appointments:
+    get:
+      tags: [Appointments]
+      operationId: listAppointments
+      summary: List appointments
+      parameters:
+        - name: date
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: The appointments on that day.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Appointment' }
+    post:
+      tags: [Appointments]
+      operationId: bookAppointment
+      summary: Book an appointment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Appointment' }
+      responses:
+        '201':
+          description: Booked.
+        '409':
+          description: That time is taken.
+  /appointments/{id}:
+    delete:
+      tags: [Appointments]
+      operationId: cancelAppointment
+      summary: Cancel an appointment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '204':
+          description: Cancelled.
+webhooks:
+  appointmentBooked:
+    post:
+      summary: Sent when an appointment is booked
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Appointment' }
+      responses:
+        '200':
+          description: Received.
+components:
+  schemas:
+    Patient:
+      type: object
+      required: [name]
+      properties:
+        id: { type: string, readOnly: true }
+        name: { type: string, example: Ona Petraitė }
+        birthDate: { type: string, format: date }
+    Appointment:
+      type: object
+      required: [patientId, start]
+      properties:
+        id: { type: string, readOnly: true }
+        patientId: { type: string }
+        start: { type: string, format: date-time }
+        minutes: { type: integer, default: 20 }
