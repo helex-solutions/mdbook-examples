@@ -36,7 +36,8 @@ docker run --rm -v "$PWD:/site" ghcr.io/helex-solutions/mdbook build
 
 ## Merged cells
 
-`^^` joins a cell to the one above it.
+`^^` joins a cell to the one above it, and an empty cell at the end of a row (`||`) joins it
+to the one on its left.
 
 | Feature    | Where              | Set in       |
 |------------|--------------------|--------------|
@@ -44,3 +45,4 @@ docker run --rm -v "$PWD:/site" ghcr.io/helex-solutions/mdbook build
 | Links      | ^^                 | `links:`     |
 | Skins      | the whole site     | `theme:`     |
 | Plugins    | pages that use one | `plugins:`   |
+| PDF export | an md2pdf server, named in `pdf:` ||
