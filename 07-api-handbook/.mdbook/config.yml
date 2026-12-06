@@ -1,0 +1,6 @@
+site:
+  title: API handbook
+  lang: en
+search: true
+plugins:
+  http-run: true        # ```http run fences get a Run button

@@ -9,8 +9,9 @@ the text.
 | 1 | [01-one-page](01-one-page) | A single `README.md` and three lines of config |
 | 2 | [02-small-book](02-small-book) | Folders, a generated menu, search, a skin |
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
+| 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
 
-More are planned: rich pages, two languages, a course, an API handbook, a private course.
+More are planned: rich pages, two languages, a course, a private course.
 
 ## Run and check
 
@@ -36,8 +37,8 @@ The release script installs the tag once under `.cache/`, the way the GitHub Act
 does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node 20 or newer.
 
 An example that needs a newer mdbook says so in `.mdbook/requires` (a version, or
-`unreleased`). The release script skips it; the local script builds it. Example 5 is
-marked `unreleased`: it uses `links:` and `bibliography:`.
+`unreleased`). The release script skips it; the local script builds it. Examples 5 and 7
+are marked `unreleased`: they use `links:`, `bibliography:` and the `http-run` plugin.
 
 ## License
 
