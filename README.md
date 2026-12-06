@@ -9,6 +9,7 @@ the text.
 | 1 | [01-one-page](01-one-page) | A single `README.md` and three lines of config |
 | 2 | [02-small-book](02-small-book) | Folders, a generated menu, search, a skin |
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
+| 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check (`quiz` plugin; needs the next mdbook release) |
 | 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
 
 More are planned: rich pages, two languages, a course, a private course.

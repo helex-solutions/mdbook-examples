@@ -1,0 +1,8 @@
+site:
+  title: HTTP in three lessons
+  lang: en
+search: true
+plugins:
+  quiz:                 # ```quiz fences become a self-check
+    reveal: true        # after Check, also mark the right answers not picked
+    questionnaire: true # offer each quiz as a FHIR Questionnaire
