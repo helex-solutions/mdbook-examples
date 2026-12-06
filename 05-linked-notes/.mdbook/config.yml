@@ -1,0 +1,8 @@
+site:
+  title: Linked notes
+  lang: en
+theme:
+  skin: paper
+search: true
+links: true                    # "Linked from" and the graph under every page
+bibliography: references.bib   # [@key] citations

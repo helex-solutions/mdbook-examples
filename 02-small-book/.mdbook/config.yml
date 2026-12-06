@@ -1,0 +1,6 @@
+site:
+  title: A small book
+  lang: en
+theme:
+  skin: ocean
+search: true
