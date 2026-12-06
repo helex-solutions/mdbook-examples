@@ -36,9 +36,9 @@ bibliography or a diagram that is missing, or if no page comes out. Run it befor
 The release script installs the tag once under `.cache/`, the way the GitHub Action
 does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node 20 or newer.
 
-An example that needs a newer mdbook says so in `.mdbook/requires` (a version, or
-`unreleased`). The release script skips it; the local script builds it. Examples 5 and 7
-are marked `unreleased`: they use `links:`, `bibliography:` and the `http-run` plugin.
+An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
+`.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
+script builds it. Examples 5 and 7 need v1.11.0 or newer.
 
 ## License
 
