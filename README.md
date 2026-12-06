@@ -16,12 +16,14 @@ the text.
 | 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas, `[[wikilinks]]` with an embed, a FHIR questionnaire, a graded quiz and a results table |
 | 9 | [09-api-reference](09-api-reference) | An API reference from an OpenAPI document: one operation, a tag, a path, a schema, a webhook, the whole document with a filter, and a console |
 | 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs the next mdbook release) |
+| 11 | [11-owliki-syntax](11-owliki-syntax) | A site built from an Owliki wiki export: the wiki's basic and advanced Markdown syntax pages, each example with its source in a fold, `page:` links, page attachments, includes, draw.io, tables with merged cells (needs the next mdbook release) |
 
 Not shown here, because each needs a service of your own to build or to read: PDF export
 (an md2pdf server), terminology tables (a FHIR terminology server), Giscus comments (a
 GitHub repository with Discussions), PlantUML (a rendering server), sign-in with a real
-identity provider (examples 8 and 10 stand in a local gateway), and Owliki exports and
-multi-space portals (an Owliki export to build from). The
+identity provider (examples 8 and 10 stand in a local gateway), and multi-space portals
+(several Owliki exports to build from). Example 11 shows how includes and PlantUML look
+without their service. The
 [mdbook README](https://github.com/helex-solutions/mdbook#readme) covers each.
 
 To publish an example from GitHub, GitLab, Codeberg or a Forgejo server, see
@@ -52,7 +54,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer; 3, 4, 8 and 9 need v1.14.0; 6 and 10 need the next release.
+script builds it. Examples 5 and 7 need v1.11.0 or newer; 3, 4, 8 and 9 need v1.14.0; 6, 10 and 11 need the next release.
 
 ## License
 
