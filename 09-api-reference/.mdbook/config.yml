@@ -1,0 +1,9 @@
+site:
+  title: Clinic API reference
+  lang: en
+search: true
+openapi:
+  specs:
+    clinic: ./api/clinic.yaml     # a name -> a local file (or a URL)
+  sort: path                      # group each path's methods, in REST order
+  tryIt: true                     # a console under each operation
