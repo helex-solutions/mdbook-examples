@@ -8,7 +8,7 @@ the text.
 |---|---|---|
 | 1 | [01-one-page](01-one-page) | A single `README.md` and three lines of config |
 | 2 | [02-small-book](02-small-book) | Folders, a menu generated from them, search, a skin |
-| 3 | [03-rich-pages](03-rich-pages) | Callouts, folds, tabs, link lists, card grids, merged table cells, footnotes, code that names its file, Mermaid, a PDF as a page, an mdBook-style `SUMMARY.md`, drafts kept out, a footer and extra menu entries |
+| 3 | [03-rich-pages](03-rich-pages) | Callouts, folds, tabs, link lists, card grids, merged table cells, footnotes, code that names its file, Mermaid, a PDF as a page, an mdBook-style `SUMMARY.md`, drafts kept out, a footer and extra menu entries (needs the next mdbook release) |
 | 4 | [04-two-languages](04-two-languages) | English at `/` and Lithuanian under `/lt/`, a language switcher, a menu per language |
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
 | 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check, an opening talk as slides, prerequisites, an image embed, a questionnaire scored by expressions (needs the next mdbook release) |
@@ -54,7 +54,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer; 3, 4, 8 and 9 need v1.14.0; 6, 10 and 11 need the next release.
+script builds it. Examples 5 and 7 need v1.11.0 or newer; 4, 8 and 9 need v1.14.0; 3, 6, 10 and 11 need the next release.
 
 ## License
 
