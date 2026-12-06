@@ -11,7 +11,7 @@ the text.
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
 | 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check (`quiz` plugin) |
 | 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
-| 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas and `[[wikilinks]]` (needs the next mdbook release) |
+| 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas and `[[wikilinks]]` |
 
 More are planned: rich pages, two languages, a course, a private course.
 
@@ -40,7 +40,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer, example 6 needs v1.12.0.
+script builds it. Examples 5 and 7 need v1.11.0 or newer, example 6 needs v1.12.0, example 8 needs v1.13.0.
 
 ## License
 
