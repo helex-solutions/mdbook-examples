@@ -6,3 +6,5 @@ plugins:
   quiz:                 # ```quiz fences become a self-check
     reveal: true        # after Check, also mark the right answers not picked
     questionnaire: true # offer each quiz as a FHIR Questionnaire
+  wikilinks: true      # [[Page]] links and ![[image.png]]
+  questionnaire: true  # a FHIR Questionnaire as a form, scored in the browser

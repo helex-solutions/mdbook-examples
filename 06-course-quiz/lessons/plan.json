@@ -1,0 +1,25 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "plan",
+  "url": "https://example.org/fhir/Questionnaire/course-plan",
+  "version": "1.0.0",
+  "title": "Plan your time",
+  "language": "en",
+  "item": [
+    { "linkId": "perWeek", "type": "integer", "required": true, "text": "Hours a week you can give the course",
+      "extension": [
+        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 0 },
+        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 40 } ] },
+    { "linkId": "weeks", "type": "integer", "required": true, "text": "Weeks until you need it",
+      "extension": [
+        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1 },
+        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 52 } ] },
+    { "linkId": "total", "type": "integer", "readOnly": true, "text": "Hours you have",
+      "extension": [ { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+        "valueExpression": { "language": "text/fhirpath",
+          "expression": "%resource.item.where(linkId = 'perWeek').answer.value * %resource.item.where(linkId = 'weeks').answer.value" } } ] },
+    { "linkId": "enough", "type": "integer", "readOnly": true, "text": "Enough for the course (6 hours)",
+      "extension": [ { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+        "valueExpression": { "language": "text/fhirpath", "expression": "iif(%scores.total >= 6, 1, 0)" } } ] }
+  ]
+}
