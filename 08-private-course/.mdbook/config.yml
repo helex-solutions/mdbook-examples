@@ -1,0 +1,26 @@
+site:
+  title: Signals, a private course
+  lang: en
+search: true
+links: true
+
+# Sign-in. This example trusts the headers of a gateway in front of it (see
+# README.md for a local stand-in); a real site names its identity provider here.
+auth:
+  access: authenticated            # every page needs a signed-in reader
+  trustProxy:
+    userHeader: X-Auth-Request-User
+    rolesHeader: X-Auth-Request-Groups
+  rules:
+    - path: staff/**
+      access: [teacher]            # only teachers open this section
+
+plugins:
+  math: true                       # $…$ formulas
+  wikilinks: true                  # [[Page]] links
+  quiz: true
+  comments:
+    mode: open                     # open | private | moderated
+    moderators: [teacher]
+  feedback:
+    viewers: [teacher]             # who sees the answers

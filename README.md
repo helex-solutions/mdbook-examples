@@ -11,6 +11,7 @@ the text.
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
 | 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check (`quiz` plugin) |
 | 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
+| 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas and `[[wikilinks]]` (needs the next mdbook release) |
 
 More are planned: rich pages, two languages, a course, a private course.
 

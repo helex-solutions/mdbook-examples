@@ -1,3 +1,5 @@
 .cache/
 dist/
 node_modules/
+# what readers wrote while an example was served (comments, feedback)
+.mdbook/data/
