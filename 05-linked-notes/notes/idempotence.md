@@ -8,4 +8,4 @@ The term is defined in the HTTP specification [@rfc9110].
 
 ## References
 
-Hand-written section that the page already had.
+This page has its own References heading, so the list is placed under it.

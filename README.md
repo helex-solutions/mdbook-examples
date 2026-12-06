@@ -12,13 +12,32 @@ the text.
 
 More are planned: rich pages, two languages, a course, an API handbook, a private course.
 
-## Try one
+## Run and check
+
+Two scripts, same commands, different mdbook:
+
+| Script | Uses | For |
+|---|---|---|
+| `./run-release.sh` | the exact published version named in [`MDBOOK_VERSION`](MDBOOK_VERSION) | what a reader who copies an example gets |
+| `./run-local.sh` | an mdbook checkout in `../mdbook` (or `MDBOOK_HOME`) | features that are not released yet |
 
 ```bash
-npx github:helex-solutions/mdbook dev --project 01-one-page
+./run-release.sh                       # build every example; fail on any error or warning
+./run-release.sh dev 02-small-book     # live preview of one example
+./run-local.sh                         # the same check against the local checkout
+./run-local.sh dev 05-linked-notes
 ```
 
-Example 5 uses `links:` and `bibliography:`, which are not in a released version yet.
+With no arguments a script builds every example and exits non-zero if a build fails, if
+mdbook reports a link that does not resolve, a citation key that is not in the
+bibliography or a diagram that is missing, or if no page comes out. Run it before pushing.
+
+The release script installs the tag once under `.cache/`, the way the GitHub Action
+does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node 20 or newer.
+
+An example that needs a newer mdbook says so in `.mdbook/requires` (a version, or
+`unreleased`). The release script skips it; the local script builds it. Example 5 is
+marked `unreleased`: it uses `links:` and `bibliography:`.
 
 ## License
 
