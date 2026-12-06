@@ -7,13 +7,25 @@ the text.
 | # | Example | Shows |
 |---|---|---|
 | 1 | [01-one-page](01-one-page) | A single `README.md` and three lines of config |
-| 2 | [02-small-book](02-small-book) | Folders, a generated menu, search, a skin |
+| 2 | [02-small-book](02-small-book) | Folders, a menu generated from them, search, a skin |
+| 3 | [03-rich-pages](03-rich-pages) | Callouts, folds, tabs, link lists, card grids, merged table cells, footnotes, code that names its file, Mermaid, a PDF as a page, an mdBook-style `SUMMARY.md`, drafts kept out, a footer and extra menu entries |
+| 4 | [04-two-languages](04-two-languages) | English at `/` and Lithuanian under `/lt/`, a language switcher, a menu per language |
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography |
-| 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check (`quiz` plugin) |
+| 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check, an opening talk as slides, prerequisites, an image embed, a questionnaire scored by expressions (needs the next mdbook release) |
 | 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
-| 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas, `[[wikilinks]]` with an embed, a FHIR questionnaire, a graded quiz and a results table (needs the next mdbook release) |
+| 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas, `[[wikilinks]]` with an embed, a FHIR questionnaire, a graded quiz and a results table |
+| 9 | [09-api-reference](09-api-reference) | An API reference from an OpenAPI document: one operation, a tag, a path, a schema, a webhook, the whole document with a filter, and a console |
+| 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs the next mdbook release) |
 
-More are planned: rich pages, two languages, a course, a private course.
+Not shown here, because each needs a service of your own to build or to read: PDF export
+(an md2pdf server), terminology tables (a FHIR terminology server), Giscus comments (a
+GitHub repository with Discussions), PlantUML (a rendering server), sign-in with a real
+identity provider (examples 8 and 10 stand in a local gateway), and Owliki exports and
+multi-space portals (an Owliki export to build from). The
+[mdbook README](https://github.com/helex-solutions/mdbook#readme) covers each.
+
+To publish an example from GitHub, GitLab, Codeberg or a Forgejo server, see
+[Deployment](https://github.com/helex-solutions/mdbook/blob/main/docs/deployment.md).
 
 ## Run and check
 
@@ -40,7 +52,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer, example 6 needs v1.12.0, example 8 needs v1.14.0.
+script builds it. Examples 5 and 7 need v1.11.0 or newer; 3, 4, 8 and 9 need v1.14.0; 6 and 10 need the next release.
 
 ## License
 
