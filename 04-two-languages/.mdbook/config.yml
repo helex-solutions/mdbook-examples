@@ -1,0 +1,12 @@
+site:
+  title: Two languages
+  lang: en                      # the default language, at /
+search: true
+nav:
+  - text: Guide
+    link: /guide/start          # becomes /lt/guide/start on Lithuanian pages…
+locales:
+  lt:
+    label: Lietuvių             # the name in the language switcher
+    nav:                        # …unless a language sets its own menu
+      - { text: Gidas, link: /lt/gidas/pradzia }
