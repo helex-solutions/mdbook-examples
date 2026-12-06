@@ -1,0 +1,11 @@
+site:
+  title: Owliki syntax
+  description: Basic and advanced Markdown syntax of an Owliki wiki, published as a site
+  lang: en
+source:
+  format: owliki            # an Owliki wiki export, not a folder of pages
+  meta: source              # where space.json and pages.json are
+  pages: source/pages       # where the page Markdown is
+search: true
+footer:
+  message: An mdbook example, built from an Owliki export
