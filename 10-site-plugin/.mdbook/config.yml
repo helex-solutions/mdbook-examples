@@ -1,0 +1,21 @@
+site:
+  title: Signal notes
+  lang: en
+search: true
+
+# Who may read what. Pages are public; staff/ is for teachers. This example trusts
+# the headers of a gateway in front of it (dev-gateway.mjs stands in for one).
+auth:
+  access: public
+  trustProxy:
+    userHeader: X-Auth-Request-User
+    rolesHeader: X-Auth-Request-Groups
+  rules:
+    - path: staff/**
+      access: [teacher]
+
+plugins:
+  # Not one of mdbook's plugins: it lives in .mdbook/plugins/glossary/.
+  glossary:
+    file: data/terms.yml       # where the terms are, from the project folder
+    label: Glossary            # the link it adds to the top bar

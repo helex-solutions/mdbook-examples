@@ -1,0 +1,10 @@
+- term: Sampling rate
+  text: How many times a second a signal is measured.
+  seeAlso: Nyquist frequency
+- term: Nyquist frequency
+  text: Half the sampling rate; the highest frequency that can be recorded.
+  seeAlso: Aliasing
+- term: Aliasing
+  text: A frequency above the Nyquist frequency showing up as a lower one.
+- term: Low-pass filter
+  text: A filter that lets low frequencies through and stops high ones.
