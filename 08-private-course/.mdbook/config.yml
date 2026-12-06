@@ -24,3 +24,9 @@ plugins:
     moderators: [teacher]
   feedback:
     viewers: [teacher]             # who sees the answers
+  questionnaire:
+    viewers: [teacher]             # who reads every response
+  grading:
+    teachers: [teacher]            # who sees everyone's results
+    attempts: 2                    # checks per reader per quiz
+    keep: best                     # best | last | first

@@ -1,0 +1,22 @@
+# What FHIR has no place for: how the score is read.
+scores:
+  total:
+    bands:
+      - low: 0
+        high: 3
+        code: { en: new to this, et: uus teema }
+        interpretation:
+          en: Start with the Sampling lesson and take it slowly.
+          et: Alusta diskreetimise tunnist ja võta rahulikult.
+      - low: 4
+        high: 8
+        code: { en: some background, et: mõningane taust }
+        interpretation:
+          en: The first lesson will be a refresher; Aliasing is where it gets new.
+          et: Esimene tund on kordamine; uus osa algab aliasing'ust.
+      - low: 9
+        high: 12
+        code: { en: experienced, et: kogenud }
+        interpretation:
+          en: You can skim the lessons and spend the time on the exercises.
+          et: Võid tunnid kiiresti läbi vaadata ja keskenduda harjutustele.

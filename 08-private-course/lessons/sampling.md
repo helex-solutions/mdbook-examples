@@ -1,3 +1,6 @@
+---
+aliases: [Nyquist, sampling theorem]
+---
 # Sampling
 
 A signal that contains no frequency above $f_{max}$ is fully described by samples taken

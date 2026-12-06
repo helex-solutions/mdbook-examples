@@ -1,0 +1,737 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "entry-survey",
+  "url": "https://example.org/fhir/Questionnaire/entry-survey",
+  "version": "1.0.0",
+  "status": "active",
+  "language": "en",
+  "title": "Before the course: what do you already know?",
+  "_title": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+        "extension": [
+          {
+            "url": "lang",
+            "valueCode": "et"
+          },
+          {
+            "url": "content",
+            "valueString": "Enne kursust: mida sa juba tead?"
+          }
+        ]
+      }
+    ]
+  },
+  "item": [
+    {
+      "linkId": "intro",
+      "type": "display",
+      "text": "There are no wrong answers. The total only tells the teacher where to start.",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Valesid vastuseid ei ole. Kogusumma näitab õpetajale ainult, kust alustada."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "linkId": "sampling",
+      "text": "How familiar are you with sampling a signal?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Kui tuttav on sulle signaali diskreetimine?"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "coding",
+      "required": true,
+      "answerOption": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 0
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "none",
+            "display": "Not at all",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Üldse mitte"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 1
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "heard",
+            "display": "I have heard of it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen sellest kuulnud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 2
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "explain",
+            "display": "I could explain it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Oskaksin seda selgitada"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 3
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "use",
+            "display": "I have used it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen seda kasutanud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "nyquist",
+      "text": "… with the Nyquist frequency?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "… Nyquisti sagedus?"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "coding",
+      "required": true,
+      "answerOption": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 0
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "none",
+            "display": "Not at all",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Üldse mitte"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 1
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "heard",
+            "display": "I have heard of it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen sellest kuulnud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 2
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "explain",
+            "display": "I could explain it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Oskaksin seda selgitada"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 3
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "use",
+            "display": "I have used it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen seda kasutanud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "aliasing",
+      "text": "… with aliasing?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "… spektri laialivalgumine (aliasing)?"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "coding",
+      "required": true,
+      "answerOption": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 0
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "none",
+            "display": "Not at all",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Üldse mitte"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 1
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "heard",
+            "display": "I have heard of it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen sellest kuulnud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 2
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "explain",
+            "display": "I could explain it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Oskaksin seda selgitada"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 3
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "use",
+            "display": "I have used it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen seda kasutanud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "fourier",
+      "text": "… with the Fourier transform?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "… Fourier' teisendus?"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "coding",
+      "required": true,
+      "answerOption": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 0
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "none",
+            "display": "Not at all",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Üldse mitte"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 1
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "heard",
+            "display": "I have heard of it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen sellest kuulnud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 2
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "explain",
+            "display": "I could explain it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Oskaksin seda selgitada"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/itemWeight",
+              "valueDecimal": 3
+            }
+          ],
+          "valueCoding": {
+            "system": "https://example.org/fhir/CodeSystem/familiarity",
+            "code": "use",
+            "display": "I have used it",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [
+                    {
+                      "url": "lang",
+                      "valueCode": "et"
+                    },
+                    {
+                      "url": "content",
+                      "valueString": "Olen seda kasutanud"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "linkId": "scope",
+      "type": "boolean",
+      "text": "Have you measured a signal with an oscilloscope or a sound card?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Kas oled signaali mõõtnud ostsilloskoobi või helikaardiga?"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "linkId": "scope-what",
+      "type": "string",
+      "text": "What did you measure?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Mida sa mõõtsid?"
+              }
+            ]
+          }
+        ]
+      },
+      "maxLength": 200,
+      "enableWhen": [
+        {
+          "question": "scope",
+          "operator": "=",
+          "answerBoolean": true
+        }
+      ]
+    },
+    {
+      "linkId": "hope",
+      "type": "text",
+      "text": "What do you hope to be able to do after the course?",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Mida loodad pärast kursust osata?"
+              }
+            ]
+          }
+        ]
+      },
+      "maxLength": 1000
+    },
+    {
+      "linkId": "total",
+      "type": "integer",
+      "readOnly": true,
+      "text": "Familiarity (0–12)",
+      "_text": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "et"
+              },
+              {
+                "url": "content",
+                "valueString": "Tuttavus (0–12)"
+              }
+            ]
+          }
+        ]
+      },
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression",
+          "valueExpression": {
+            "language": "text/fhirpath",
+            "expression": "%resource.item.where(linkId in ('sampling' | 'nyquist' | 'aliasing' | 'fourier')).answer.value.weight().sum()"
+          }
+        }
+      ]
+    }
+  ]
+}
