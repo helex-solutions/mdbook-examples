@@ -1,0 +1,26 @@
+site:
+  title: Rich pages
+  description: Everything a page can hold besides paragraphs
+  lang: en
+theme:
+  skin: default
+  wide: true                     # full width, for the wide tables
+source:
+  pdf: true                      # a PDF in the folder is published as a page
+  exclude:
+    - _templates                 # a folder: never published, never in the menu
+    - "*.draft.md"               # a pattern
+search:
+  enabled: true
+  exclude:
+    - files/handbook.pdf         # published, but not in the search index
+nav:
+  - text: mdbook
+    link: https://github.com/helex-solutions/mdbook
+sidebarExtra:
+  - text: Elsewhere
+    items:
+      - { text: All the examples, link: https://github.com/helex-solutions/mdbook-examples }
+footer:
+  message: An mdbook example · <a href="https://github.com/helex-solutions/mdbook-examples">source</a>
+  copyright: MIT licensed
