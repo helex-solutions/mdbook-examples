@@ -54,7 +54,9 @@ Two scripts, same commands, different mdbook:
 
 With no arguments a script builds every example and exits non-zero if a build fails, if
 mdbook reports a link that does not resolve, a citation key that is not in the
-bibliography or a diagram that is missing, or if no page comes out. Run it before pushing.
+bibliography, a diagram that is missing or a concept table that was not filled, or if no page
+comes out. Example 11's tables come from `tx.helex.dev`, so the check fails while that server is
+down. Run it before pushing.
 
 The release script installs the tag once under `.cache/`, the way the GitHub Action
 does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node 20 or newer.
