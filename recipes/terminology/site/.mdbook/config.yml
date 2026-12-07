@@ -1,0 +1,8 @@
+site:
+  title: Triage codes
+  lang: en
+source:
+  format: owliki                   # concept tables are an Owliki feature
+  meta: source
+  pages: source/pages
+tx-server: http://fhir:8080/fhir   # read at build time; readers never contact it

@@ -1,0 +1,22 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "triage-level",
+  "url": "https://example.org/fhir/CodeSystem/triage-level",
+  "version": "1.0.0",
+  "name": "TriageLevel",
+  "title": "Triage level",
+  "status": "active",
+  "content": "complete",
+  "concept": [
+    { "code": "1", "display": "Immediate", "definition": "Treated at once.",
+      "designation": [{ "language": "lt", "use": { "system": "http://terminology.hl7.org/CodeSystem/designation-usage", "code": "display" }, "value": "Nedelsiant" }] },
+    { "code": "2", "display": "Very urgent", "definition": "Seen within 10 minutes.",
+      "designation": [{ "language": "lt", "use": { "system": "http://terminology.hl7.org/CodeSystem/designation-usage", "code": "display" }, "value": "Labai skubu" }] },
+    { "code": "3", "display": "Urgent", "definition": "Seen within an hour.",
+      "designation": [{ "language": "lt", "use": { "system": "http://terminology.hl7.org/CodeSystem/designation-usage", "code": "display" }, "value": "Skubu" }] },
+    { "code": "4", "display": "Standard", "definition": "Seen within two hours.",
+      "designation": [{ "language": "lt", "use": { "system": "http://terminology.hl7.org/CodeSystem/designation-usage", "code": "display" }, "value": "Įprasta" }] },
+    { "code": "5", "display": "Non-urgent", "definition": "Seen within four hours.",
+      "designation": [{ "language": "lt", "use": { "system": "http://terminology.hl7.org/CodeSystem/designation-usage", "code": "display" }, "value": "Neskubu" }] }
+  ]
+}

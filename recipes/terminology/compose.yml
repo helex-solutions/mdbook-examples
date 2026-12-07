@@ -1,0 +1,33 @@
+# Terminology tables are filled in when the site is BUILT, from a FHIR terminology
+# server. Here the server is a local HAPI FHIR, loaded with one code system and one
+# value set; the site is built once both are in, then served.
+services:
+  fhir:
+    image: hapiproject/hapi:latest
+    environment:
+      # $expand needs HAPI's search index, which the image ships switched off.
+      SPRING_APPLICATION_JSON: >-
+        {"spring":{"jpa":{"properties":{
+          "hibernate.search.enabled":true,
+          "hibernate.search.backend.type":"lucene",
+          "hibernate.search.backend.analysis.configurer":"ca.uhn.fhir.jpa.search.HapiHSearchAnalysisConfigurers$$HapiLuceneAnalysisConfigurer",
+          "hibernate.search.backend.directory.type":"local-heap",
+          "hibernate.search.backend.lucene_version":"lucene_current"}}}}
+    ports:
+      - 127.0.0.1:8090:8080          # to look at the resources: http://localhost:8090/fhir
+  load:
+    image: curlimages/curl:latest
+    depends_on: [fhir]
+    volumes:
+      - ./fhir:/fhir:ro
+    entrypoint: ["/bin/sh", "/fhir/load.sh"]
+  docs:
+    image: ghcr.io/helex-solutions/mdbook:1.15.0
+    depends_on:
+      load: { condition: service_completed_successfully }
+    environment:
+      MDBOOK_BUILD: "1"              # build ./site on start, then serve it
+    volumes:
+      - ./site:/site
+    ports:
+      - 127.0.0.1:8080:8080
