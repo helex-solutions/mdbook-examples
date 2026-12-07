@@ -1,0 +1,7 @@
+site:
+  title: Field guide
+  lang: en
+search: true
+pdf:
+  server: http://md2pdf:18509        # naming the server is what turns PDF export on
+  scope: [subpages, page, book]      # a plain click downloads the section
