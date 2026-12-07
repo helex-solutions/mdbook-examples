@@ -6,3 +6,5 @@ theme:
 search: true
 links: true                    # "Linked from" and the graph under every page
 bibliography: references.bib   # [@key] citations
+plugins:
+  math: true                   # $…$ and $$…$$ formulas

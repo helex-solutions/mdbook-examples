@@ -120,7 +120,7 @@ sequenceDiagram
 
 ### PlantUML
 
-A PlantUML diagram is drawn by a server: the source goes into a URL that every reader's browser fetches. mdbook contacts none unless `diagrams.plantumlServer` is set in `.mdbook/config.yml`, so in this example the fences below stay code.
+A PlantUML diagram is drawn by a server: the source goes into a URL that every reader's browser fetches. mdbook contacts none unless `diagrams.plantumlServer` is set in `.mdbook/config.yml`; this example names the public server at plantuml.com.
 
 #### Sequence Diagram
 ```plantuml

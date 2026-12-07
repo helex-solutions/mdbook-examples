@@ -7,5 +7,9 @@ source:
   meta: source              # where space.json and pages.json are
   pages: source/pages       # where the page Markdown is
 search: true
+# A ```plantuml fence is drawn by a server: each reader's browser fetches the picture
+# from it. Here the public one; a site of your own may prefer its own server.
+diagrams:
+  plantumlServer: https://www.plantuml.com/plantuml
 footer:
   message: An mdbook example, built from an Owliki export
