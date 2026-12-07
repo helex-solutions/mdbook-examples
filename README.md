@@ -66,6 +66,25 @@ An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
 script builds it. Examples 7 and 12 need v1.11.0 or newer; 5 needs v1.13.0; 8 and 9 need v1.14.0; 3, 6 and 10 need v1.15.0; 4, 11 and 13 need v1.16.0.
 
+## Show them to an audience
+
+`./demo.sh` starts one example at a time, opens it in the browser and prints what to point at
+in the terminal. It uses the same mdbook as `./run-release.sh` (`MDBOOK=local` for the
+checkout).
+
+```bash
+./demo.sh prepare          # before the talk: install mdbook, build the examples, pull the recipe images
+./demo.sh tour             # 1, 2, 4, 3, 5, 6, 13, 8, 12 — Enter moves to the next one
+./demo.sh show 13          # one example
+./demo.sh recipe sign-in   # a recipe with its service (Docker)
+./demo.sh stop             # stop whatever the demo started
+```
+
+Each example stops the one before it. Examples run with `mdbook dev` on port 5173, except two:
+13 is built and served as files on port 8080, because the version switcher needs every
+version built; 8 runs `mdbook serve` with its `dev-gateway.mjs`, and opens the student *ann*
+(port 5190) and the teacher *tamm* (port 5192). Recipes use port 8080.
+
 ## License
 
 MIT — copy any example as the start of your own site.
