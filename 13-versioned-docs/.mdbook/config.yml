@@ -1,0 +1,13 @@
+site:
+  title: Clinic app handbook
+  lang: en
+search: true
+# Two versions of one handbook. v2 is this folder and is served at the site's address;
+# v1 is a frozen copy in versions/v1, served under /v1/. A switcher in the top bar goes
+# between them, keeping the reader on the same page where the other version has it.
+versions:
+  - name: v2
+    label: 2.x (current)
+  - name: v1
+    label: 1.x
+    path: versions/v1

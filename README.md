@@ -18,6 +18,7 @@ the text.
 | 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs v1.15.0) |
 | 11 | [11-owliki-syntax](11-owliki-syntax) | A site built from an Owliki wiki export: the wiki's basic and advanced Markdown syntax pages, each example with its source in a fold, `page:` links, page attachments, includes, draw.io, PlantUML from the public server, tables with merged cells, concept tables filled from the public terminology server at `tx.helex.dev` (needs v1.16.0) |
 | 12 | [12-docs-portal](12-docs-portal) | One site from two Owliki exports, each under its own address with its own menu: a generated home page, links from one wiki to the other, attachments kept apart, one wiki in two languages |
+| 13 | [13-versioned-docs](13-versioned-docs) | Two versions of one handbook, the current one at `/` and an older one under `/v1/`: a version switcher that keeps the reader on the same page or the nearest page above it, and a note on the older pages (needs v1.16.0) |
 
 ## Recipes
 
@@ -63,7 +64,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 7 and 12 need v1.11.0 or newer; 5 needs v1.13.0; 8 and 9 need v1.14.0; 3, 6 and 10 need v1.15.0; 4 and 11 need v1.16.0.
+script builds it. Examples 7 and 12 need v1.11.0 or newer; 5 needs v1.13.0; 8 and 9 need v1.14.0; 3, 6 and 10 need v1.15.0; 4, 11 and 13 need v1.16.0.
 
 ## License
 
