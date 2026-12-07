@@ -1,0 +1,25 @@
+[
+  {
+    "code": "b2c1d0e4-0001-4000-8000-000000000001",
+    "contents": [
+      { "name": "Welcome", "slug": "welcome", "lang": "en", "contentType": "markdown" },
+      { "name": "Sveiki", "slug": "sveiki", "lang": "lt", "contentType": "markdown" }
+    ],
+    "children": [
+      {
+        "code": "b2c1d0e4-0002-4000-8000-000000000002",
+        "pageId": 12,
+        "contents": [
+          { "name": "Opening hours", "slug": "opening-hours", "lang": "en", "contentType": "markdown" },
+          { "name": "Darbo laikas", "slug": "darbo-laikas", "lang": "lt", "contentType": "markdown" }
+        ]
+      },
+      {
+        "code": "b2c1d0e4-0003-4000-8000-000000000003",
+        "contents": [
+          { "name": "Booking an appointment", "slug": "booking", "lang": "en", "contentType": "markdown" }
+        ]
+      }
+    ]
+  }
+]

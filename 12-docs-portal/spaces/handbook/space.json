@@ -1,0 +1,7 @@
+{
+  "code": "clinic-handbook",
+  "names": { "en": "Handbook", "lt": "Vadovas" },
+  "description": { "en": "How the clinic works, for staff", "lt": "Kaip dirba klinika" },
+  "defaultLang": "en",
+  "langs": ["en", "lt"]
+}
