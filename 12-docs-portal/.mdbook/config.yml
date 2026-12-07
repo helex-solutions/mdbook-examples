@@ -1,0 +1,14 @@
+site:
+  title: Clinic docs
+  lang: en
+source:
+  format: owliki
+  spaces:                       # each folder is one Owliki export, mounted under its key
+    handbook: spaces/handbook   # -> /handbook/ (and /lt/handbook/)
+    api: spaces/api             # -> /api/
+search: true
+locales:
+  lt:
+    label: Lietuvių
+footer:
+  message: An mdbook example, built from two Owliki exports

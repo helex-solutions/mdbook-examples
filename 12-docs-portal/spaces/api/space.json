@@ -1,0 +1,7 @@
+{
+  "code": "clinic-api",
+  "names": { "en": "API" },
+  "description": { "en": "The clinic's HTTP interface, for developers" },
+  "defaultLang": "en",
+  "langs": ["en"]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "code": "c3d2e1f5-0001-4000-8000-000000000001",
+    "contents": [{ "name": "Overview", "slug": "overview", "lang": "en", "contentType": "markdown" }],
+    "children": [
+      {
+        "code": "c3d2e1f5-0002-4000-8000-000000000002",
+        "pageId": 12,
+        "contents": [{ "name": "Appointments", "slug": "appointments", "lang": "en", "contentType": "markdown" }]
+      },
+      {
+        "code": "c3d2e1f5-0003-4000-8000-000000000003",
+        "contents": [{ "name": "Patients", "slug": "patients", "lang": "en", "contentType": "markdown" }]
+      }
+    ]
+  }
+]
