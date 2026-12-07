@@ -1,0 +1,63 @@
+{
+  "realm": "docs",
+  "enabled": true,
+  "displayName": "Docs (local)",
+  "clients": [
+    {
+      "clientId": "site",
+      "name": "The docs site",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:8080/auth/callback"],
+      "webOrigins": ["http://localhost:8080"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8080/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-client-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "usermodel.clientRoleMapping.clientId": "site",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "client": {
+      "site": [{ "name": "teacher", "description": "Opens the staff section" }]
+    }
+  },
+  "users": [
+    {
+      "username": "ann",
+      "firstName": "Ann",
+      "lastName": "Student",
+      "email": "ann@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "ann", "temporary": false }]
+    },
+    {
+      "username": "tamm",
+      "firstName": "Tamm",
+      "lastName": "Teacher",
+      "email": "tamm@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{ "type": "password", "value": "tamm", "temporary": false }],
+      "clientRoles": { "site": ["teacher"] }
+    }
+  ]
+}
