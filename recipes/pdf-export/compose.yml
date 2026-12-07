@@ -1,0 +1,14 @@
+# PDF export needs two containers: mdbook serving the site, and md2pdf rendering
+# the PDFs. Only mdbook has a port; it reaches md2pdf by name, inside this network.
+services:
+  docs:
+    image: ghcr.io/helex-solutions/mdbook:1.15.0
+    environment:
+      MDBOOK_BUILD: "1"              # build ./site on start, then serve it
+    volumes:
+      - ./site:/site
+    ports:
+      - 127.0.0.1:8080:8080
+    depends_on: [md2pdf]
+  md2pdf:
+    image: ghcr.io/helex-solutions/md2pdf:latest
