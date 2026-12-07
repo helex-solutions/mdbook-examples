@@ -1,0 +1,28 @@
+# Sign-in through a real identity provider: Keycloak, with a realm imported from
+# keycloak/realm-docs.json. mdbook serve does the OpenID Connect flow itself.
+#
+# The issuer address has to be the same for your browser and for mdbook, which
+# fetches Keycloak's discovery document and exchanges the code. So mdbook runs in
+# Keycloak's network namespace: inside both containers, and on this machine,
+# localhost:8180 is Keycloak and localhost:8080 is the site.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    command: ["start-dev", "--import-realm", "--http-port=8180"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin   # the admin console, http://localhost:8180/admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin   # local only; never like this on a server
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import:ro
+    ports:
+      - 127.0.0.1:8180:8180   # Keycloak
+      - 127.0.0.1:8080:8080   # the site, served by the docs container below
+  docs:
+    image: ghcr.io/helex-solutions/mdbook:1.15.0
+    network_mode: service:keycloak
+    depends_on: [keycloak]
+    environment:
+      MDBOOK_BUILD: "1"
+    volumes:
+      - ./site:/site
+    restart: on-failure       # until Keycloak answers its discovery document

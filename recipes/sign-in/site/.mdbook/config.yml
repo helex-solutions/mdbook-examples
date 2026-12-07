@@ -1,0 +1,11 @@
+site:
+  title: Course notes
+  lang: en
+search: true
+auth:
+  issuer: http://localhost:8180/realms/docs   # the realm, as browser and server both see it
+  clientId: site                              # a public client: PKCE, no secret
+  access: public                              # anyone reads, except…
+  rules:
+    - path: staff/**
+      access: [teacher]                       # …this section: the teacher role only
