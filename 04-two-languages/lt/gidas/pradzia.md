@@ -1,3 +1,6 @@
+---
+translationOf: ../../guide/start.md   # the page this one translates
+---
 # Pradžia
 
 1. Puslapius numatytąja kalba rašykite projekto viršuje.
