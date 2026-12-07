@@ -8,3 +8,14 @@ links: true                    # "Linked from" and the graph under every page
 bibliography: references.bib   # [@key] citations
 plugins:
   math: true                   # $…$ and $$…$$ formulas
+
+# Comments under every page, kept as GitHub Discussions of this repository. Nothing
+# here is secret: the IDs are public, and giscus.app shows them for any repository
+# with Discussions on and the giscus app installed. Readers sign in to GitHub to write.
+comments:
+  provider: giscus
+  repo: helex-solutions/mdbook-examples
+  repoId: R_kgDOWI8PyQ
+  category: Announcements          # only maintainers and giscus open threads here
+  categoryId: DIC_kwDOWI8Pyc4DM3oG
+  mapping: pathname                # one thread per page address
