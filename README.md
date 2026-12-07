@@ -17,13 +17,21 @@ the text.
 | 9 | [09-api-reference](09-api-reference) | An API reference from an OpenAPI document: one operation, a tag, a path, a schema, a webhook, the whole document with a filter, and a console |
 | 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs v1.15.0) |
 | 11 | [11-owliki-syntax](11-owliki-syntax) | A site built from an Owliki wiki export: the wiki's basic and advanced Markdown syntax pages, each example with its source in a fold, `page:` links, page attachments, includes, draw.io, PlantUML from the public server, tables with merged cells (needs v1.15.0) |
+| 12 | [12-docs-portal](12-docs-portal) | One site from two Owliki exports, each under its own address with its own menu: a generated home page, links from one wiki to the other, attachments kept apart, one wiki in two languages |
 
-Not shown here, because each needs a service of your own to build or to read: PDF export
-(an md2pdf server), terminology tables (a FHIR terminology server), sign-in with a real
-identity provider (examples 8 and 10 stand in a local gateway), and multi-space portals
-(several Owliki exports to build from). Example 11 shows how terminology includes look
-without their service. The
-[mdbook README](https://github.com/helex-solutions/mdbook#readme) covers each.
+## Recipes
+
+Three features need a service besides mdbook. Each recipe in [`recipes/`](recipes) is a small site
+with a `compose.yml` that starts the service too, so `docker compose up` in its folder runs the
+whole thing on your machine. None needs a password or a key from outside.
+
+| Recipe | Service | Shows |
+|---|---|---|
+| [pdf-export](recipes/pdf-export) | [md2pdf](https://github.com/helex-solutions/md2pdf) | A Download PDF button: a page, a section with a cover and contents, the whole site; a page that asks for landscape |
+| [terminology](recipes/terminology) | a FHIR terminology server (HAPI FHIR, loaded from files) | Concept tables from a code system and a value set, filled in when the site is built, in two languages |
+| [sign-in](recipes/sign-in) | Keycloak, with a realm imported from a file | Signing in through an identity provider, a section for one role, a reader refused and a reader let in |
+
+The run scripts below do not build the recipes: they need their services running.
 
 To publish an example from GitHub, GitLab, Codeberg or a Forgejo server, see
 [Deployment](https://github.com/helex-solutions/mdbook/blob/main/docs/deployment.md).
@@ -53,7 +61,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Example 7 needs v1.11.0 or newer; 5 needs v1.13.0; 4, 8 and 9 need v1.14.0; 3, 6, 10 and 11 need v1.15.0.
+script builds it. Examples 7 and 12 need v1.11.0 or newer; 5 needs v1.13.0; 4, 8 and 9 need v1.14.0; 3, 6, 10 and 11 need v1.15.0.
 
 ## License
 
