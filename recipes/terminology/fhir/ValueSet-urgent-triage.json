@@ -1,0 +1,15 @@
+{
+  "resourceType": "ValueSet",
+  "id": "urgent-triage",
+  "url": "https://example.org/fhir/ValueSet/urgent-triage",
+  "version": "1.0.0",
+  "name": "UrgentTriage",
+  "title": "Urgent triage levels",
+  "status": "active",
+  "compose": {
+    "include": [{
+      "system": "https://example.org/fhir/CodeSystem/triage-level",
+      "concept": [{ "code": "1" }, { "code": "2" }, { "code": "3" }]
+    }]
+  }
+}
