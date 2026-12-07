@@ -7,6 +7,9 @@ source:
   meta: source              # where space.json and pages.json are
   pages: source/pages       # where the page Markdown is
 search: true
+plugins:
+  terminology:
+    server: https://tx.helex.dev/fhir   # {{csc:}} / {{vsc:}} tables, filled when the site is built
 # A ```plantuml fence is drawn by a server: each reader's browser fetches the picture
 # from it. Here the public one; a site of your own may prefer its own server.
 diagrams:

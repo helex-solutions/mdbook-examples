@@ -59,7 +59,7 @@ Supported namespaces:
 - *csc* - CodeSystem concepts
 - *vsc* - ValueSet concepts
 
-mdbook fetches concepts from the FHIR terminology server named by `tx-server` in `.mdbook/config.yml` when the site is built. This example names none, so each include below is shown as a card naming what it would include.
+With the `terminology` plugin on, mdbook fills the concept tables from a FHIR terminology server when the site is built. This example names the server at tx.helex.dev in `.mdbook/config.yml`; the id in an include is the resource's id on that server. The StructureDefinition include has no table, so it shows as a card naming what it includes.
 
 <br>
 
@@ -71,7 +71,7 @@ Supported properties:
 * `type` (diff, hybrid, snap)
 
 ### CodeSystem concepts
-{{csc:orpha-flag-value|1.0.0; properties=display,code; langs=en}}
+{{csc:core-administrative-gender; properties=display,code; langs=en}}
 
 Supported properties:
 * `properties` (code, CS entity properties)
@@ -82,7 +82,7 @@ Supported properties:
 The first column shows concept hierarchy with tabbed spacing based on the CS "Hierarchy meaning" field.
 
 ### ValueSet concepts
-{{vsc:languages|6.0.0; properties=display,code; langs=en; limit=10}}
+{{vsc:core-languages; properties=display,code; langs=en; limit=10}}
 
 
 Supported properties:
