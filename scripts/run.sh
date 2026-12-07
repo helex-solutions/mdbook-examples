@@ -12,8 +12,10 @@
 set +e -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-# mdbook reports these and carries on; for an example they are mistakes.
-WARNINGS='may not resolve|did not resolve|the bibliography does not have'
+# mdbook reports these and carries on; for an example they are mistakes. An
+# unfilled concept table counts too: example 11 fills its tables from
+# tx.helex.dev, so this check also fails when that server does not answer.
+WARNINGS='may not resolve|did not resolve|the bibliography does not have|was not filled'
 
 examples() { for d in [0-9][0-9]-*/; do [ -f "$d.mdbook/config.yml" ] && echo "${d%/}"; done; }
 
