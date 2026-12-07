@@ -8,15 +8,15 @@ the text.
 |---|---|---|
 | 1 | [01-one-page](01-one-page) | A single `README.md` and three lines of config |
 | 2 | [02-small-book](02-small-book) | Folders, a menu generated from them, search, a skin |
-| 3 | [03-rich-pages](03-rich-pages) | Callouts, folds, tabs, link lists, card grids, merged table cells, footnotes, code that names its file, Mermaid, a PDF as a page, an mdBook-style `SUMMARY.md`, drafts kept out, a footer and extra menu entries (needs the next mdbook release) |
+| 3 | [03-rich-pages](03-rich-pages) | Callouts, folds, tabs, link lists, card grids, merged table cells, footnotes, code that names its file, Mermaid, a PDF as a page, an mdBook-style `SUMMARY.md`, drafts kept out, a footer and extra menu entries (needs v1.15.0) |
 | 4 | [04-two-languages](04-two-languages) | English at `/` and Lithuanian under `/lt/`, a language switcher, a menu per language |
 | 5 | [05-linked-notes](05-linked-notes) | Links between notes, "Linked from", the link graph, a bibliography, a formula (`math` plugin), Giscus comments kept in this repository's Discussions |
-| 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check, an opening talk as slides, prerequisites, an image embed, a questionnaire scored by expressions (needs the next mdbook release) |
+| 6 | [06-course-quiz](06-course-quiz) | A course whose lessons end in a self-check, an opening talk as slides, prerequisites, an image embed, a questionnaire scored by expressions (needs v1.15.0) |
 | 7 | [07-api-handbook](07-api-handbook) | Requests the reader can run from the page (`http-run` plugin) |
 | 8 | [08-private-course](08-private-course) | Sign-in, a teachers-only section, comments, page feedback, formulas, `[[wikilinks]]` with an embed, a FHIR questionnaire, a graded quiz and a results table |
 | 9 | [09-api-reference](09-api-reference) | An API reference from an OpenAPI document: one operation, a tag, a path, a schema, a webhook, the whole document with a filter, and a console |
-| 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs the next mdbook release) |
-| 11 | [11-owliki-syntax](11-owliki-syntax) | A site built from an Owliki wiki export: the wiki's basic and advanced Markdown syntax pages, each example with its source in a fold, `page:` links, page attachments, includes, draw.io, PlantUML from the public server, tables with merged cells (needs the next mdbook release) |
+| 10 | [10-site-plugin](10-site-plugin) | A plugin kept in the site's own repository that adds pages (a glossary, a page list, a teachers-only page), rewrites text and adds a link to the top bar; a teachers-only image (needs v1.15.0) |
+| 11 | [11-owliki-syntax](11-owliki-syntax) | A site built from an Owliki wiki export: the wiki's basic and advanced Markdown syntax pages, each example with its source in a fold, `page:` links, page attachments, includes, draw.io, PlantUML from the public server, tables with merged cells (needs v1.15.0) |
 
 Not shown here, because each needs a service of your own to build or to read: PDF export
 (an md2pdf server), terminology tables (a FHIR terminology server), sign-in with a real
@@ -53,7 +53,7 @@ does. `MDBOOK_VERSION=v1.9.0 ./run-release.sh` tries another tag. Both need Node
 
 An example that needs a newer mdbook than the one in `MDBOOK_VERSION` says so in
 `.mdbook/requires` (a version, or `unreleased`). The release script skips it; the local
-script builds it. Examples 5 and 7 need v1.11.0 or newer; 4, 8 and 9 need v1.14.0; 3, 6, 10 and 11 need the next release.
+script builds it. Example 7 needs v1.11.0 or newer; 5 needs v1.13.0; 4, 8 and 9 need v1.14.0; 3, 6, 10 and 11 need v1.15.0.
 
 ## License
 
