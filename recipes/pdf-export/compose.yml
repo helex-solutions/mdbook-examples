@@ -2,7 +2,7 @@
 # the PDFs. Only mdbook has a port; it reaches md2pdf by name, inside this network.
 services:
   docs:
-    image: ghcr.io/helex-solutions/mdbook:1.16.1
+    image: ghcr.io/helex-solutions/mdbook:1.16.2
     environment:
       MDBOOK_BUILD: "1"              # build ./site on start, then serve it
     volumes:

@@ -18,7 +18,7 @@ services:
       - 127.0.0.1:8180:8180   # Keycloak
       - 127.0.0.1:8080:8080   # the site, served by the docs container below
   docs:
-    image: ghcr.io/helex-solutions/mdbook:1.16.1
+    image: ghcr.io/helex-solutions/mdbook:1.16.2
     network_mode: service:keycloak
     depends_on: [keycloak]
     environment:
