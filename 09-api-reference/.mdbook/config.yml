@@ -5,5 +5,6 @@ search: true
 openapi:
   specs:
     clinic: ./api/clinic.yaml     # a name -> a local file (or a URL)
+    fhir: ./api/fhir.yaml         # a second document: a real FHIR server
   sort: path                      # group each path's methods, in REST order
   tryIt: true                     # a console under each operation

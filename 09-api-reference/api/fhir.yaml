@@ -1,0 +1,153 @@
+openapi: 3.1.0
+info:
+  title: FHIR R4 sandbox
+  version: 4.0.1
+  description: >
+    A few read-only calls to the public HAPI FHIR R4 test server, written for this example.
+    The server is real and shared: the data on it is made up and changes all the time.
+servers:
+  # A public test server that allows calls from any web page (CORS), so the console
+  # reaches it straight from the reader's browser.
+  - url: https://hapi.fhir.org/baseR4
+tags:
+  - name: Server
+    description: What the server is and what it supports.
+  - name: Patients
+    description: Patient records on the test server.
+  - name: Terminology
+    description: Code systems and value sets.
+paths:
+  /metadata:
+    get:
+      tags: [Server]
+      operationId: capabilities
+      summary: What the server supports
+      description: The server's CapabilityStatement. `_summary=true` leaves out the long parts.
+      parameters:
+        - name: _summary
+          in: query
+          schema: { type: string, enum: ['true', 'false'], default: 'true' }
+          example: 'true'
+      responses:
+        '200':
+          description: The CapabilityStatement.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/Resource' }
+  /Patient:
+    get:
+      tags: [Patients]
+      operationId: searchPatients
+      summary: Search patients
+      description: Every parameter is optional; with none, the server returns its first page.
+      parameters:
+        - name: family
+          in: query
+          description: Family name, or the start of it.
+          schema: { type: string }
+          example: Smith
+        - name: _count
+          in: query
+          description: How many patients on one page.
+          schema: { type: integer, minimum: 0, default: 2 }
+          example: 2
+        - name: _elements
+          in: query
+          description: Only these elements of each patient.
+          schema: { type: string }
+          example: name,birthDate
+      responses:
+        '200':
+          description: A Bundle of type `searchset`.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/Bundle' }
+  /Patient/$validate:
+    post:
+      tags: [Patients]
+      operationId: validatePatient
+      summary: Check a patient record
+      description: >
+        Checks the record and lists any problems. Nothing is stored. A record with a
+        mistake, such as `"gender": "woman"`, comes back as 400 with the problem named.
+      requestBody:
+        required: true
+        content:
+          application/fhir+json:
+            schema: { $ref: '#/components/schemas/Resource' }
+            example:
+              resourceType: Patient
+              name: [{ family: Tamm, given: [Mari] }]
+              gender: female
+              birthDate: '1984-05-17'
+      responses:
+        '200':
+          description: An OperationOutcome; the record has no errors.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/Resource' }
+        '400':
+          description: An OperationOutcome naming each error.
+  /ValueSet/$expand:
+    get:
+      tags: [Terminology]
+      operationId: expandValueSet
+      summary: List the codes in a value set
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: The value set's canonical URL.
+          schema: { type: string, format: uri }
+          example: http://hl7.org/fhir/ValueSet/administrative-gender
+      responses:
+        '200':
+          description: The ValueSet with an `expansion`.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/Resource' }
+  /CodeSystem/$lookup:
+    get:
+      tags: [Terminology]
+      operationId: lookupCode
+      summary: Look up one code
+      parameters:
+        - name: system
+          in: query
+          required: true
+          schema: { type: string, format: uri }
+          example: http://hl7.org/fhir/administrative-gender
+        - name: code
+          in: query
+          required: true
+          schema: { type: string }
+          example: female
+      responses:
+        '200':
+          description: A Parameters resource with the code's display and properties.
+          content:
+            application/fhir+json:
+              schema: { $ref: '#/components/schemas/Resource' }
+components:
+  schemas:
+    Resource:
+      type: object
+      description: Any FHIR resource; `resourceType` says which.
+      required: [resourceType]
+      properties:
+        resourceType: { type: string }
+        id: { type: string }
+    Bundle:
+      type: object
+      description: A page of search results.
+      properties:
+        resourceType: { const: Bundle }
+        type: { type: string, example: searchset }
+        total: { type: integer }
+        entry:
+          type: array
+          items:
+            type: object
+            properties:
+              fullUrl: { type: string }
+              resource: { $ref: '#/components/schemas/Resource' }
