@@ -16,7 +16,7 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$here"
 
-ORDER="01 02 04 03 05 06 13 08 12"   # simple to complex; 8 and 12 close the talk
+ORDER="01 02 04 03 05 06 09 13 08 12"   # simple to complex; 8 and 12 close the talk
 PORT=5173                            # mdbook dev
 SERVE_PORT=8080                      # mdbook serve (13) and the recipes
 state="$here/.cache/demo"            # pids and logs; .cache/ is ignored by Git
@@ -155,6 +155,12 @@ show() {
       start_bg serve run serve "$ex" --build --port "$SERVE_PORT"
       wait_for "http://localhost:$SERVE_PORT/" 120
       open_url "http://localhost:$SERVE_PORT"
+      ;;
+    09-*)
+      # Straight to the page whose console calls a real FHIR server.
+      start_bg dev run dev "$ex" --port "$PORT"
+      wait_for "http://localhost:$PORT/" 90
+      open_url "http://localhost:$PORT/reference/fhir"
       ;;
     *)
       start_bg dev run dev "$ex" --port "$PORT"

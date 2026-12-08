@@ -74,7 +74,7 @@ checkout).
 
 ```bash
 ./demo.sh prepare          # before the talk: install mdbook, build the examples, pull the recipe images
-./demo.sh tour             # 1, 2, 4, 3, 5, 6, 13, 8, 12 — Enter moves to the next one
+./demo.sh tour             # 1, 2, 4, 3, 5, 6, 9, 13, 8, 12 — Enter moves to the next one
 ./demo.sh show 13          # one example
 ./demo.sh recipe sign-in   # a recipe with its service (Docker)
 ./demo.sh stop             # stop whatever the demo started
