@@ -8,5 +8,8 @@ The operation readers need first, on its own:
 
 {% openapi src="clinic" operation="listPatients" collapsed="false" %}
 
-Open an operation and use the console to send it. This example's server is an echo
+Open an operation and use the console to send it. The Clinic API's server is an echo
 service that answers every request with what it received.
+
+[A live FHIR server](reference/fhir.md) shows the same console calling a real server, the
+public HAPI FHIR R4 test server, from a second OpenAPI document.

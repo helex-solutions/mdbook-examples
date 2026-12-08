@@ -110,6 +110,7 @@ N
 N
     09-*) cat <<'N' ;;
   One OpenAPI document, shown as one operation, a tag, a path, a schema, the whole of it.
+  "A live FHIR server": open an operation and send it; hapi.fhir.org answers for real.
 N
     10-*) cat <<'N' ;;
   A plugin kept in the site's own repository adds a glossary, a page list and a top-bar link.
