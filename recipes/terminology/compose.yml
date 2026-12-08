@@ -22,7 +22,7 @@ services:
       - ./fhir:/fhir:ro
     entrypoint: ["/bin/sh", "/fhir/load.sh"]
   docs:
-    image: ghcr.io/helex-solutions/mdbook:1.15.0
+    image: ghcr.io/helex-solutions/mdbook:1.16.1
     depends_on:
       load: { condition: service_completed_successfully }
     environment:
